@@ -6,7 +6,7 @@ const initTransaction = {
   name: '',
   amount: '',
   merchant: '',
-  category: '',
+  category: 'groceries',
   date: new Date().toISOString().slice(0, 10),
 }
 
@@ -19,8 +19,16 @@ function Transactions({ transactions, setTransactions }) {
     setNewTransaction({ ...newTransaction, [e.target.name]: e.target.value })
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+
+    const response = await fetch('http://localhost:3001/transactions', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(newTransaction)
+    })
+
+    const saved = await response.json()
     setTransactions([newTransaction, ...transactions])
     setIsOpen(false)
     setNewTransaction(initTransaction)
@@ -60,9 +68,12 @@ function Transactions({ transactions, setTransactions }) {
                   <label>category</label>
                   <select name="category" value={newTransaction.category} onChange={handleChange}>
                     <option value="groceries">groceries</option>
+                    <option value="utilities">utilities</option>
                     <option value="eating out">eating out</option>
                     <option value="shopping">shopping</option>
                     <option value="entertainment">entertainment</option>
+                    <option value="transporation">transportation</option>
+                    <option value="other">other</option>
                   </select>
                 </div>
                 <div className={styles.formField}>
