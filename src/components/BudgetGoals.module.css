@@ -1,0 +1,69 @@
+.budgetGoals {
+    text-align: left;
+}
+
+.list {
+    margin-top: 20px;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.modal {
+    background-color: white;
+    border-radius: 5px;
+    padding: 10px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    color: lightslategray;
+    cursor: pointer;
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.modal label {
+    color: navy;
+    font-size: 12px;
+    text-align: left;
+}
+
+.modal input {
+    color: black;
+    background-color: white;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.deleteButton {
+    background: none;
+    border: none;
+    color: crimson;
+    font-size: 12px;
+    cursor: pointer;
+    margin-top: 4px;
+}

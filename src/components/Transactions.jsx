@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import styles from './Transactions.module.css'
+import TransactionList from './TransactionList'
 
 const initTransaction = {
   type: 'expense',
@@ -29,7 +30,7 @@ function Transactions({ transactions, setTransactions }) {
     })
 
     const saved = await response.json()
-    setTransactions([newTransaction, ...transactions])
+    setTransactions([saved, ...transactions])
     setIsOpen(false)
     setNewTransaction(initTransaction)
   }
@@ -89,17 +90,7 @@ function Transactions({ transactions, setTransactions }) {
       )
       }
 
-      {
-        transactions.map((transaction) => (
-          <div>
-            <span>{transaction.date}</span>
-            <span>{transaction.name}</span>
-            <span>${transaction.amount}</span>
-            <span>{transaction.merchant}</span>
-            <span>{transaction.category}</span>
-          </div>
-        ))
-      }
+      <TransactionList transactions={transactions} />
 
     </div >
   )

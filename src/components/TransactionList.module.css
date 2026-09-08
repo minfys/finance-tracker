@@ -1,0 +1,30 @@
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.table th,
+.table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.table th {
+    color: var(--text-h);
+    font-weight: 500;
+}
+
+.table td {
+    color: var(--text);
+}
+
+.amountCol {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.income {
+    color: var(--status-good);
+}
